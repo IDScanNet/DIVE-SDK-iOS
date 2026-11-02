@@ -200,11 +200,21 @@ public extension DIVESDKData {
         }
         model["documentType"] = self.documentType
         
-        let overriddenSettings = ["IsOCREnabled" : self.frontImage != nil]
+        let isOcrEnabled = self.frontImage != nil
+        let verifyFace = self.frontImage != nil && self.faceImage != nil
+        let isBackOrSecondImageProcessingEnabled = self.documentType == 2 || self.backImage != nil
+
+        //for DIVE
+        let overriddenSettings = ["IsOCREnabled" : isOcrEnabled,
+                                  "IsFaceMatchEnabled": verifyFace,
+                                  "IsBackOrSecondImageProcessingEnabled": isBackOrSecondImageProcessingEnabled]
         model["OverriddenSettings"] = overriddenSettings
-        
-        model["verifyFace"] = self.frontImage != nil && self.faceImage != nil
-        
+
+        //for DIVE Online
+        model["isOcrEnabled"] = isOcrEnabled
+        model["verifyFace"] = verifyFace
+        model["isBackOrSecondImageProcessingEnabled"] = isBackOrSecondImageProcessingEnabled
+
         return model
     }
 }

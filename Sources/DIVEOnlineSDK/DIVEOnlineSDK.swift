@@ -69,6 +69,7 @@ import IDSLocationManager
                            let jsonSettings = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
                             self.captureSDK = IDScanIDCapture(delegate: self, configuration: jsonSettings, theme: self.theme)
                             self.captureSDK?.vibroFeedback = self.vibroFeedback
+                            self.captureSDK?.blurThreshold = self.blurThreshold
                             self.captureSDK?.logs = self.logs
                             block(nil)
                         } else {
