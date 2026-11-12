@@ -1,5 +1,5 @@
 //
-//  DIVESDKCommon.swift
+//  DIVESDKModels.swift
 //  DIVESDK
 //
 //  Created by AKorotkov on 20.12.2022.
@@ -56,8 +56,19 @@ public typealias DIVESDKResult = Result<[String : Any], Error>
 public enum DIVEError: LocalizedError {
     case somethingWentWrong(Int? = nil)
     case configIsNotReady
+    case applicantIsCompleted
     case custom(String)
-    
+
+    /// A short title for an alert, `nil` if the error has none.
+    public var title: String? {
+        switch self {
+            case .applicantIsCompleted:
+                return "Request closed"
+            default:
+                return nil
+        }
+    }
+
     public var errorDescription: String? {
         switch self {
             case .somethingWentWrong(let statusCode):
@@ -68,6 +79,8 @@ public enum DIVEError: LocalizedError {
                 }
             case .configIsNotReady:
                 return "Configuration is not ready"
+            case .applicantIsCompleted:
+                return "This application is closed"
             case .custom(let text):
                 return text
         }
@@ -184,36 +197,33 @@ extension IDScanIDCaptureTheme {
 }
 
 public extension DIVESDKData {
+    /// The part of the `VerifyRequestV5` body that is made from the captured data. `DIVESDK` adds the rest (`userAgent`, `metaData`).
     var requestParams: [String : Any] {
         var model: [String : Any] = [:]
-        if let frontImage = self.frontImage?.toBase64() {
-            model["frontImageBase64"] = frontImage
+        model["frontImage"] = self.frontImage?.toBase64() ?? NSNull()
+        model["backOrSecondImage"] = self.backImage?.toBase64() ?? NSNull()
+        model["faceImage"] = self.faceImage?.toBase64() ?? NSNull()
+
+        // the captured track string is "<data>.<barcodeParams>", split on the first dot
+        var trackString: Any = NSNull()
+        if let track = self.trackString, !track.isEmpty {
+            if let dot = track.firstIndex(of: ".") {
+                trackString = ["data" : String(track[..<dot]), "barcodeParams" : String(track[track.index(after: dot)...])] as [String : Any]
+            } else {
+                trackString = ["data" : track, "barcodeParams" : NSNull()] as [String : Any]
+            }
         }
-        if let backImage = self.backImage?.toBase64() {
-            model["backOrSecondImageBase64"] = backImage
-        }
-        if let faceImage = self.faceImage?.toBase64() {
-            model["faceImageBase64"] = faceImage
-        }
-        if let trackString = self.trackString {
-            model["trackString"] = trackString
-        }
+        model["trackString"] = trackString
         model["documentType"] = self.documentType
-        
+
         let isOcrEnabled = self.frontImage != nil
         let verifyFace = self.frontImage != nil && self.faceImage != nil
+        // 2 - Passport
         let isBackOrSecondImageProcessingEnabled = self.documentType == 2 || self.backImage != nil
 
-        //for DIVE
-        let overriddenSettings = ["IsOCREnabled" : isOcrEnabled,
-                                  "IsFaceMatchEnabled": verifyFace,
-                                  "IsBackOrSecondImageProcessingEnabled": isBackOrSecondImageProcessingEnabled]
-        model["OverriddenSettings"] = overriddenSettings
-
-        //for DIVE Online
-        model["isOcrEnabled"] = isOcrEnabled
-        model["verifyFace"] = verifyFace
-        model["isBackOrSecondImageProcessingEnabled"] = isBackOrSecondImageProcessingEnabled
+        model["overriddenSettings"] = ["isOCREnabled" : isOcrEnabled,
+                                       "isBackOrSecondImageProcessingEnabled" : isBackOrSecondImageProcessingEnabled,
+                                       "isFaceMatchEnabled" : verifyFace]
 
         return model
     }

@@ -10,9 +10,6 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "DIVEOnlineSDK",
-            targets: ["DIVEOnlineSDK"]),
-        .library(
             name: "DIVESDK",
             targets: ["DIVESDK"])
     ],
@@ -22,29 +19,13 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "DIVESDKCommon",
+            name: "DIVESDK",
             dependencies: [
-                
-            ]
-        ),
-        .target(
-            name: "DIVEOnlineSDK",
-            dependencies: [
-                "DIVESDKCommon",
                 "IDScanCapture",
                 .product(name: "IDScanPDFDetector", package: "IDScanIDDetectorIOS"),
                 .product(name: "IDScanMRZDetector", package: "IDScanIDDetectorIOS"),
                 .product(name: "IDSSystemInfo", package: "IDScanToolsIOS"),
                 .product(name: "IDSLocationManager", package: "IDScanToolsIOS")
-            ]
-        ),
-        .target(
-            name: "DIVESDK",
-            dependencies: [
-                "DIVESDKCommon",
-                "IDScanCapture",
-                .product(name: "IDScanPDFDetector", package: "IDScanIDDetectorIOS"),
-                .product(name: "IDScanMRZDetector", package: "IDScanIDDetectorIOS")
             ]
         ),
         .binaryTarget(

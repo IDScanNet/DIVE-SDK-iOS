@@ -53,7 +53,7 @@ let package = Package(
         .target(
             name: "YourProjectName",
             dependencies: [
-                .product(name: "DIVE-SDK-iOS", package: "DIVE-SDK-iOS")
+                .product(name: "DIVESDK", package: "DIVE-SDK-iOS")
             ]
         ),
         ...
@@ -69,7 +69,7 @@ Add the package by selecting `Your project name` → `Package Dependencies` → 
 
 <img src="Docs/resources/addPackage1.png">
 
-Search for the **IDScanIDDetector** using the repo's URL:
+Search for the **DIVE-SDK-iOS** using the repo's URL:
 
 ```console
 https://github.com/IDScanNet/DIVE-SDK-iOS
@@ -82,7 +82,7 @@ Then, select `Add Package`.
 <img src="Docs/resources/addPackage2.png">
 
 
-Choose the detectors that you want to add to your project.
+Choose the **DIVESDK** library to add to your project.
 
 <img src="Docs/resources/addPackage3.png">
 
@@ -94,7 +94,7 @@ You can localize the SDK in the usual way. You can see the localization keys in 
 
 Ready-made translations into other languages are available in the [Libs](Libs) folder.
 
-# Usage DIVE SDK Online
+# Usage DIVE SDK
 
 Using the [web portal](https://diveonline.idscan.net/) or [DIVE API](https://docs.idscan.net/dive/dive-online/api-manual.html) you can create Applicant and use applicant id for checking their documents. Use [Create applicant request](https://docs.idscan.net/dive/dive-online/swagger.html#/Applicants/post_api_v2_private_Applicants) by API
 
@@ -109,19 +109,32 @@ click `+ Add Bundle` named it and click `add`. Use `Token` from Bundles table as
 
 ## Initialization
 
+The configuration is loaded from the integration (call `loadConfiguration(applicantID:handler:)` before `start`). One SDK can load the configuration for different applicants:
+
 ```swift
-DIVEOnlineSDK(applicantID: String,
-              integrationID: String,
-              token: String,
-              baseURL: String,
-              delegate: DIVESDKDelegate,
-              theme: DIVESDKTheme? = nil)
+DIVESDK(integrationID: String,
+        token: String,
+        baseURL: String? = nil,
+        delegate: DIVESDKDelegate,
+        theme: DIVESDKTheme? = nil)
 ```
 
-- **applicantID**: The applicant's ID.
-- **integrationID**: The integration ID.
-- **token**: The authorization token for network requests.
-- **baseURL**: The base URL for network requests.
+or the configuration is passed by the host:
+
+```swift
+DIVESDK(configuration: [String : Any],
+        applicantID: String,
+        token: String,
+        baseURL: String? = nil,
+        delegate: DIVESDKDelegate,
+        theme: DIVESDKTheme? = nil)
+```
+
+- **configuration**: A dictionary containing the configuration settings for the SDK, see [Configuration for `DIVESDK`](#configuration-for-divesdk). Only for the second initializer.
+- **applicantID**: The applicant's ID (GUID). Only for the second initializer. With the first one it is passed to `loadConfiguration(applicantID:handler:)`.
+- **integrationID**: The integration ID (GUID). Only for the first initializer. The zero GUID `00000000-0000-0000-0000-000000000000` selects the default integration of the applicant's account. The licence key in the configuration is bound to the integration, so for a mobile app use a **bundle** integration with the bundle id of your app.
+- **token**: The public token, it starts with `pk`. It is used to check that the applicant is not completed, to load the configuration and to send the attempt.
+- **baseURL**: Optional. The base URL for network requests, `https://dive.idscan.net/api/v5` by default.
 - **delegate**: An object conforming to `DIVESDKDelegate` to handle SDK events.
 - **theme**: An optional `DIVESDKTheme` object for customizing the SDK's appearance.
     - **accentColor**: `UIColor` (Swift) / `UIColor *` (Objective-C) The main color used for buttons and titles in the SDK. This should be a valid `UIColor` object. Example: `.blue` (Swift) / `[UIColor blueColor]` (Objective-C)
@@ -163,22 +176,21 @@ These logs can help determine an appropriate blurThreshold value for your use ca
 
 ```swift
 import UIKit
-import DIVEOnlineSDK
-import DIVESDKCommon
+import DIVESDK
 
 class ViewController: UIViewController, DIVESDKDelegate {
-    let sdk: DIVEOnlineSDK?
+    var sdk: DIVESDK?
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        sdk = DIVEOnlineSDK(applicantID: "your_applicant_id",
-                            integrationID: "your_integration_id",
-                            token: "your_public_token",
-                            baseURL: "https://api-diveonline.idscan.net/api/v2",
-                            delegate: strongSelf,
-                            theme: .init(accentColor: .green, fontSizeModifier: 5))
+        // 1. The configuration is loaded from the applicant's integration
+        sdk = DIVESDK(integrationID: "your_integration_id",
+                      token: "your_public_token",
+                      baseURL: "https://dive.idscan.net/api/v5",
+                      delegate: self,
+                      theme: .init(accentColor: .green, fontSizeModifier: 5))
 
-        sdk?.loadConfiguration {  [weak self] error in
+        sdk?.loadConfiguration(applicantID: "your_applicant_id") { [weak self] error in
             guard let self = self else { return }
             if let error = error {
                 print("Configuration load error: \(error)")
@@ -186,6 +198,17 @@ class ViewController: UIViewController, DIVESDKDelegate {
                 sdk.start(from: self)
             }
         }
+
+        // 2. The configuration is passed by the host
+        // let configuration: [String: Any] = ["key": "value"] // see "Configuration for DIVESDK"
+        // sdk = DIVESDK(configuration: configuration,
+        //               applicantID: "your_applicant_id",
+        //               token: "your_public_token",
+        //               delegate: self,
+        //               theme: .init(accentColor: .green, fontSizeModifier: 5))
+        // if let sdk = sdk, sdk.ready {
+        //     sdk.start(from: self)
+        // }
     }
 
     // MARK: - DIVESDKDelegate
@@ -211,29 +234,32 @@ class ViewController: UIViewController, DIVESDKDelegate {
 }
 ```
 
-# Usage DIVE SDK
+## Errors
 
-Using the [web portal](https://mydive.idscan.net/overview) create both public tokens, use `public tokens` in your application.
+If the applicant is already completed, the capture does not start. The error is `DIVEError.applicantIsCompleted` with the title `Request closed` (`error.title`) and the message `This application is closed` (`error.localizedDescription`). It comes from `loadConfiguration` (first initializer) or from `start(from:)` (second initializer).
 
-## Initialization
+If the token does not start with `pk`, or `applicantID` or `integrationID` is not a GUID, the error is `Something Went Wrong`, and the console shows what is wrong.
 
-```swift
-DIVESDK(configuration: [String : Any],
-        token: String,
-        delegate: DIVESDKDelegate,
-        theme: DIVESDKTheme? = nil)
-```
+## Result explaining
 
-- **configuration**: A dictionary containing the configuration settings for the SDK.
-- **token**: The authorization public token for network requests. 
-- **delegate**: An object conforming to `DIVESDKDelegate` to handle SDK events.
-- **theme**: An optional `DIVESDKTheme` object for customizing the SDK's appearance.
-    - **accentColor**: `UIColor` (Swift) / `UIColor *` (Objective-C) The main color used for buttons and titles in the SDK. This should be a valid `UIColor` object. Example: `.blue` (Swift) / `[UIColor blueColor]` (Objective-C)
-    - **fontSizeModifier**: `CGFloat`  A number that is added to the base font size, allowing you to adjust the overall font size within the SDK.
+Here's a table explaining the key-value pairs in the `result` dictionary returned by the `diveSDKResult` method:
 
-## Configuration for `DIVESDK`
+| Key | Value Type | Description |
+| --- | --- | --- |
+| `decision` | `String` | `Success`, `Fail`, `InvalidData` or `Error`. |
+| `attemptId` | `String` | The unique ID of the attempt (UUID). |
+| `applicant` | `NSDictionary` | `id`, `referenceId`, `isCompleted`, `maxAttemptsAllowed`, `attemptsLeft`, `notificationType` (`None`, `SMS`, `Email`, `EmailAndSMS`). `maxAttemptsAllowed` and `attemptsLeft` are `null` when attempts are unlimited. |
+| `isSuspiciousActivityDetected` | `BOOL` | Whether suspicious activity was detected. |
+| `invalidDataReasons` | `NSArray<String>` | Reasons for `InvalidData` (user wording). |
+| `invalidDataErrors` | `NSArray<NSDictionary>` | `code` and `message` of each problem. `code` may be `null`, the list of codes may grow. |
+| `confidence` | `NSNumber` | The confidence of the decision. |
+| `document` | `NSDictionary` | The identified document: `documentTypeCode` (int), `isExpired` and the data fields. Every data field is `{ value, ocr, pdf417, mrz, external }`. |
+| `documentMarks` | `NSDictionary` | Document marks, e.g. `isDriversLicenseRealID`. |
+| `tests` | `NSArray<NSDictionary>` | Verification tests: `name`, `status`, `score`, `reason`, `validation`. |
 
-The `configuration` parameter for `DIVESDK` is a dictionary that defines the settings and behaviors for the SDK. This configuration determines how the SDK captures and processes ID documents.
+# Configuration for `DIVESDK`
+
+The `configuration` parameter for `DIVESDK` is a dictionary that defines the settings and behaviors for the SDK. This configuration determines how the SDK captures and processes ID documents. With the `integrationID` initializer the same settings come from the integration.
 
 ## Configuration Options
 
@@ -360,104 +386,6 @@ let configuration: [String: Any] = [
 If these keys are not present, follow these steps
 - Share your application's bundle id with IDScan.net support
 - IDScan.net support will then share with you a license key
-
-### `DIVESDK` Methods
-
-- **start(from: UIViewController)**: Starts the ID capture process.
-- **close()**: Closes the ID capture process.
-
-## Usage example
-
-```swift
-import UIKit
-import DIVESDK
-import DIVESDKCommon
-
-class ViewController: UIViewController, DIVESDKDelegate {
-    var diveSDK: DIVESDK?
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        
-        let configuration: [String: Any] = ["key": "value"]
-        let token = "your_token"
-        
-        diveSDK = DIVESDK(configuration: configuration,
-                          token: token,
-                          delegate: self,
-                          theme: nil)
-        
-        if let sdk = diveSDK, sdk.ready {
-            sdk.start(from: self)
-        }
-    }
-
-    // MARK: - DIVESDKDelegate
-
-    func diveSDKDataPrepaired(sdk: IDIVESDK, data: DIVESDKData) {
-        sdk.close()
-        
-        //You can do something with the captured data and decide whether to send it.
-        sdk.sendData(data: data)
-    }
-    
-    func diveSDKResult(sdk: IDIVESDK, result: [String : Any]) {
-        print("Result: \(result)")
-    }
-    
-    func diveSDKError(sdk: IDIVESDK, error: Error) {
-        print("Error: \(error)")
-    }
-    
-    func diveSDKSendingDataProgress(sdk: IDIVESDK, progress: Float, requestTime: TimeInterval) {
-        print("Progress: \(progress), Time: \(requestTime)")
-    }
-}
-```
-
-## Result explaining
-
- Here's a table explaining the key-value pairs in the `result` dictionary returned by the `diveSDKResult` method:
-
-| Key | Value Type | Description |
-| --- | --- | --- |
-| `validationRequestId` | `String` | The unique ID of the validation request. |
-| `document` | `NSDictionary` | A dictionary containing the identified document's data. |
-| `documentFailStatusReasons` | `NSArray<String>` | An array of reasons if the document validation failed. |
-| `faceFailStatusReasons` | `NSArray<String>` | An array of reasons if the face validation failed. |
-| `invalidDataErrors` | `NSArray<NSDictionary>` | An array of dictionaries containing the code and message for any invalid data errors. |
-| `validationResponseId` | `NSInteger` | The unique ID of the validation response. |
-| `created` | `NSString` | The date and time when the validation response was created |
-| `documentType` | `NSString` | The type of the identified document (e.g., "passport", "driverLicense"). |
-| `documentTypeInt` | `NSInteger` | The integer representation of the document type. |
-| `status` | `NSInteger` | The validation status of the document (0: valid, 1: fake, 2: data error, 3: server error). |
-| `validationStatus` | `NSDictionary` | A dictionary containing the validation status of the document and face. |
-| `validationStatus.expired` | `BOOL` | A boolean indicating whether the document is expired or not. |
-| `validationStatus.documentIsValid` | `BOOL` | A boolean indicating whether the document is valid or not. |
-| `validationStatus.faceIsValid` | `BOOL` | A boolean indicating whether the face in the document matches the user's face or not. |
-
-Listed below are the possible values and descriptions:
-
-*   **- status** - possible values: 0, 1, 2, 3
-
-    `0` - document is valid
-
-    `1` - document is fake
-
-    `2` - data error. If a document is of poor quality and we are not able to identify it, this status will be shown. Also in the field "InvalidDataErrors" there will be a list of problems related to the code and to the message.
-
-    `3` - server error during the document identification
-
-*   **- validationStatus** - list of meanings for validation steps.
-
-   `expired` - whether the license is valid at the moment of validation or not
-
-   `documentIsValid` - whether a document is valid or not
-
-   `faceIsValid` - whether the face in the document coincides with the face of the user.
-
-> [!NOTE]
-> `expired` - does not influence the final decision with respect to the validity of the document and only serves as a guideline.
 
 ## App Store Review Note (TrueDepth / ARKit)
 
