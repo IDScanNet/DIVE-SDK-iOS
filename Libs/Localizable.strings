@@ -25,7 +25,7 @@
 "IDScanCaptureBackButton" = "Back";
 "IDScanCaptureResetStepsButton" = "Reset All";
 "IDScanCaptureRetakeButton" = "Retake";
-"IDScanCaptureForceCaptureButton" = "Force Capture";
+"IDScanCaptureForceCaptureButton" = "Capture as is";
 
 "IDScanCaptureModeCamera" = "Camera";
 "IDScanCaptureModeManual" = "Manual";
