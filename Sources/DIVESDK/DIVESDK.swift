@@ -12,16 +12,17 @@ import IDSLocationManager
 
 @objc public class DIVESDK: NSObject, IDIVESDK, IDScanIDCaptureDelegate {
     private var baseURL = "https://dive.idscan.net/api/v5"
-    /// Passed to the initializer with the configuration, or to `loadConfiguration(applicantID:handler:)`.
-    private var applicantID: String?
-    private let integrationID: String?
     private let token: String
     private let theme: IDScanIDCaptureTheme
+    /// Made by `prepare`. After `start` it is the running capture, it stays until the next `prepare`.
     private var captureSDK: IDScanIDCapture? = nil
+    /// The applicant of `captureSDK`. It is put into the captured data, `sendData` does not use it.
+    private var applicantID: String?
+    /// `true` after a successful `prepare` until `start` uses it up.
+    private var isPrepared = false
     private let locMan = IDSLocationManager()
     private let network = DIVENetwork()
-    private var isLoadingConfiguration = false
-    private var isCheckingCompletion = false
+    private var isPreparing = false
     private var isSendingData = false
 
     @objc private weak var delegate: DIVESDKDelegate?
@@ -42,37 +43,21 @@ import IDSLocationManager
         }
     }
 
+    /// `true` after a successful `prepare` until `start` uses it up: every `start` needs its own `prepare`.
     @objc public var ready: Bool {
-        self.captureSDK != nil
+        self.isPrepared
     }
 
-    /// The configuration is passed by the host.
-    /// - Parameters:
-    ///   - token: public key (pk), used for the `completed` and `attempts` requests.
-    ///   - baseURL: DIVE API v5 base URL, `https://dive.idscan.net/api/v5` by default.
-    @objc public init?(configuration: [String : Any], applicantID: String, token: String, baseURL: String? = nil, delegate: DIVESDKDelegate, theme: DIVESDKTheme? = nil) {
-        self.applicantID = applicantID
-        self.integrationID = nil
-        self.token = token
-        self.theme = IDScanIDCaptureTheme(theme)
-        if let baseURL = baseURL {
-            self.baseURL = baseURL
-        }
-        self.delegate = delegate
-        super.init()
-        self.captureSDK = IDScanIDCapture(delegate: self, configuration: configuration, theme: self.theme)
-        self.captureSDK?.vibroFeedback = self.vibroFeedback
-        self.captureSDK?.logs = self.logs
+    /// `true` while the capture screens are shown, including the consent alert and the lists of countries and documents.
+    /// A result does not close them: call `close()`. Can be read from any thread.
+    @objc public var isOpen: Bool {
+        self.captureSDK?.isOpen ?? false
     }
 
-    /// The configuration is loaded from the integration by `loadConfiguration(applicantID:handler:)`,
-    /// one SDK can load it for different applicants.
     /// - Parameters:
     ///   - token: public key (pk), used for the `completed`, `configuration` and `attempts` requests.
     ///   - baseURL: DIVE API v5 base URL, `https://dive.idscan.net/api/v5` by default.
-    @objc public init(integrationID: String, token: String, baseURL: String? = nil, delegate: DIVESDKDelegate, theme: DIVESDKTheme? = nil) {
-        self.applicantID = nil
-        self.integrationID = integrationID
+    @objc public init(token: String, baseURL: String? = nil, delegate: DIVESDKDelegate, theme: DIVESDKTheme? = nil) {
         self.token = token
         if let baseURL = baseURL {
             self.baseURL = baseURL
@@ -89,17 +74,13 @@ import IDSLocationManager
 
     /// Checks that the token is a public key and the IDs look like GUIDs (lowercase latin letters, digits and dashes).
     /// If something is wrong, prints what exactly to the console for the developer.
-    private func hasCorrectTokenAndIDs(method: String, applicantID: String?, integrationID: String? = nil) -> Bool {
+    private func hasCorrectTokenAndIDs(method: String, applicantID: String, integrationID: String? = nil) -> Bool {
         var problems: [String] = []
         if !self.token.hasPrefix("pk") {
             problems.append("the token must be a public key (it starts with \"pk\")")
         }
-        if let applicantID = applicantID {
-            if !Self.looksLikeGUID(applicantID) {
-                problems.append("applicantID must be a GUID (lowercase latin letters, digits and dashes)")
-            }
-        } else {
-            problems.append("applicantID is not set (call loadConfiguration first)")
+        if !Self.looksLikeGUID(applicantID) {
+            problems.append("applicantID must be a GUID (lowercase latin letters, digits and dashes)")
         }
         if let integrationID = integrationID, !Self.looksLikeGUID(integrationID) {
             problems.append("integrationID must be a GUID (lowercase latin letters, digits and dashes)")
@@ -117,41 +98,96 @@ import IDSLocationManager
         self.locMan.updateLocation(handler: nil)
     }
 
-    @objc public func loadConfiguration(applicantID: String, handler block: @escaping (Error?) -> Void) {
-        guard let integrationID = self.integrationID else {
-            // the configuration was passed to the initializer
-            if self.ready {
-                block(nil)
-            } else {
-                block(DIVEError.configIsNotReady)
-            }
+    // MARK: - Prepare
+
+    /// Prepares the capture for the applicant: checks that the applicant is not completed and creates the capture
+    /// with the configuration of the host. `start` can be called in `handler`. The errors come to `handler`.
+    /// A call while the capture is open or another `prepare` is running is ignored, `handler` is not called.
+    @objc public func prepare(applicantID: String, configuration: [String : Any], handler block: @escaping (Error?) -> Void) {
+        self.performPrepare(applicantID: applicantID, integrationID: nil, handler: block) { completion in
+            completion(.success(configuration))
+        }
+    }
+
+    /// The same, but the configuration is loaded from the integration.
+    @objc public func prepare(applicantID: String, integrationID: String, handler block: @escaping (Error?) -> Void) {
+        self.performPrepare(applicantID: applicantID, integrationID: integrationID, handler: block) { completion in
+            self.requestConfiguration(applicantID: applicantID, integrationID: integrationID, handler: completion)
+        }
+    }
+
+    private func performPrepare(applicantID: String, integrationID: String?, handler block: @escaping (Error?) -> Void,
+                         configuration getConfiguration: @escaping (@escaping (Result<[String : Any], Error>) -> Void) -> Void) {
+        // a new capture must not replace the one that owns the screens that are shown
+        guard !self.isOpen else {
+            print("DIVESDK prepare: the capture is open")
             return
         }
-        guard !self.isLoadingConfiguration else {
-            print("DIVESDK loadConfiguration: the configuration is already being loaded")
+        guard !self.isPreparing else {
+            print("DIVESDK prepare: the preparation is already running")
             return
         }
-        guard self.hasCorrectTokenAndIDs(method: "loadConfiguration", applicantID: applicantID, integrationID: integrationID) else {
+        // a failed prepare must not leave the previous one: `start` would capture for the previous applicant
+        self.isPrepared = false
+        guard self.hasCorrectTokenAndIDs(method: "prepare", applicantID: applicantID, integrationID: integrationID) else {
             block(DIVEError.somethingWentWrong())
             return
         }
 
-        self.isLoadingConfiguration = true
+        self.isPreparing = true
+        let finish: (Error?) -> Void = { error in
+            self.isPreparing = false
+            block(error)
+        }
+
         // a closed applicant does not need the configuration, so the applicant is checked first
         self.checkApplicantIsNotCompleted(applicantID: applicantID) { error in
             if let error = error {
-                self.isLoadingConfiguration = false
-                block(error)
+                finish(error)
                 return
             }
-            self.requestConfiguration(applicantID: applicantID, integrationID: integrationID) { error in
-                self.isLoadingConfiguration = false
-                block(error)
+
+            getConfiguration { result in
+                switch result {
+                    case .failure(let error):
+                        finish(error)
+                    case .success(let configuration):
+                        let capture = IDScanIDCapture(delegate: self, configuration: configuration, theme: self.theme)
+                        if let reason = capture.configurationError {
+                            finish(DIVEError.custom(reason))
+                            return
+                        }
+                        capture.vibroFeedback = self.vibroFeedback
+                        capture.blurThreshold = self.blurThreshold
+                        capture.logs = self.logs
+
+                        // the applicant and the capture are replaced together
+                        self.applicantID = applicantID
+                        self.captureSDK = capture
+                        self.isPrepared = true
+                        finish(nil)
+                }
             }
         }
     }
 
-    private func requestConfiguration(applicantID: String, integrationID: String, handler block: @escaping (Error?) -> Void) {
+    private func checkApplicantIsNotCompleted(applicantID: String, handler block: @escaping (Error?) -> Void) {
+        let url = "\(self.baseURL)/applicants/\(applicantID)/completed"
+        self.network.request(url: url, method: "GET", token: self.token) { result in
+            switch result {
+                case .success(let resultDic):
+                    guard let isCompleted = resultDic["isCompleted"] as? Bool else {
+                        block(DIVEError.somethingWentWrong())
+                        return
+                    }
+                    block(isCompleted ? DIVEError.applicantIsCompleted : nil)
+                case .failure(let error):
+                    block(error)
+            }
+        }
+    }
+
+    private func requestConfiguration(applicantID: String, integrationID: String, handler block: @escaping (Result<[String : Any], Error>) -> Void) {
         let url = "\(self.baseURL)/applicants/\(applicantID)/integrations/\(integrationID)/configuration"
         self.network.request(url: url, method: "GET", token: self.token) { result in
             switch result {
@@ -160,21 +196,15 @@ import IDSLocationManager
                         if let jsonString = resultDic["jsonSettings"] as? String,
                            let data = jsonString.data(using: .utf8),
                            let jsonSettings = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
-                            // the applicant and the configuration are replaced together
-                            self.applicantID = applicantID
-                            self.captureSDK = IDScanIDCapture(delegate: self, configuration: jsonSettings, theme: self.theme)
-                            self.captureSDK?.vibroFeedback = self.vibroFeedback
-                            self.captureSDK?.blurThreshold = self.blurThreshold
-                            self.captureSDK?.logs = self.logs
-                            block(nil)
+                            block(.success(jsonSettings))
                         } else {
-                            block(DIVEError.somethingWentWrong())
+                            block(.failure(DIVEError.somethingWentWrong()))
                         }
                     } catch {
-                        block(DIVEError.somethingWentWrong())
+                        block(.failure(DIVEError.somethingWentWrong()))
                     }
                 case .failure(let error):
-                    block(error)
+                    block(.failure(error))
             }
         }
     }
@@ -182,7 +212,7 @@ import IDSLocationManager
     // MARK: -
 
     /// The part of the `VerifyRequestV5` body that is not made from the captured data: `metaData`.
-    private var additionalInfoRequestParams: [String : Any] {
+    private func additionalInfoRequestParams(for data: DIVESDKData) -> [String : Any] {
         let sysInfo = IDSSystemInfo()
         let device = UIDevice.current
         let userAgent = "DIVESDK-iOS/\(sysInfo.moduleVersion ?? "unknown") (\(device.systemName) \(device.systemVersion); \(device.model))"
@@ -240,9 +270,14 @@ import IDSLocationManager
             otherMetadataString = string
         }
 
-        return ["metaData" : ["userAgent" : userAgent,
-                              "frontEndMetadata" : NSNull(),
-                              "otherMetadata" : otherMetadataString] as [String : Any]]
+        var metaData: [String : Any] = ["userAgent" : userAgent,
+                                        "frontEndMetadata" : NSNull(),
+                                        "otherMetadata" : otherMetadataString]
+        if let captureMethod = data.captureMethod {
+            metaData["captureMethod"] = captureMethod
+        }
+
+        return ["metaData" : metaData]
     }
 
     // MARK: -
@@ -251,70 +286,39 @@ import IDSLocationManager
         self.start(from: rootVC, contentInset: nil)
     }
 
+    /// Needs a successful `prepare`, otherwise `configIsNotReady` comes to the delegate. A started capture uses the
+    /// preparation up: the next `start` needs a new `prepare`.
     public func start(from rootVC: UIViewController, contentInset: UIEdgeInsets?) {
-        guard let captureSDK = self.captureSDK else {
+        guard !self.isOpen else {
+            print("DIVESDK start: the capture is already open")
+            return
+        }
+        guard self.isPrepared, let captureSDK = self.captureSDK else {
             self.delegate?.diveSDKError(sdk: self, error: DIVEError.configIsNotReady)
             return
         }
-        // with `integrationID` the applicant has been checked by `loadConfiguration`
-        guard self.integrationID == nil else {
-            captureSDK.start(from: rootVC, contentInset: contentInset)
-            return
-        }
-        guard !self.isCheckingCompletion else {
-            print("DIVESDK start: the applicant is already being checked")
-            return
-        }
-        guard self.hasCorrectTokenAndIDs(method: "start", applicantID: self.applicantID), let applicantID = self.applicantID else {
-            self.delegate?.diveSDKError(sdk: self, error: DIVEError.somethingWentWrong())
-            return
-        }
 
-        // the configuration was passed to the initializer, so the applicant is checked here
-        self.isCheckingCompletion = true
-        self.checkApplicantIsNotCompleted(applicantID: applicantID) { [weak self, weak rootVC] error in
-            guard let self = self else { return }
-            self.isCheckingCompletion = false
-
-            if let error = error {
-                self.delegate?.diveSDKError(sdk: self, error: error)
-                return
-            }
-            guard let rootVC = rootVC else { return }
-            captureSDK.start(from: rootVC, contentInset: contentInset)
+        captureSDK.start(from: rootVC, contentInset: contentInset)
+        if captureSDK.isOpen {
+            self.isPrepared = false
         }
     }
 
-    private func checkApplicantIsNotCompleted(applicantID: String, handler block: @escaping (Error?) -> Void) {
-        let url = "\(self.baseURL)/applicants/\(applicantID)/completed"
-        self.network.request(url: url, method: "GET", token: self.token) { result in
-            switch result {
-                case .success(let resultDic):
-                    guard let isCompleted = resultDic["isCompleted"] as? Bool else {
-                        block(DIVEError.somethingWentWrong())
-                        return
-                    }
-                    block(isCompleted ? DIVEError.applicantIsCompleted : nil)
-                case .failure(let error):
-                    block(error)
-            }
-        }
-    }
-
+    /// Sends the data to the applicant it was captured for (`data.applicantID`), it does not depend on `prepare`.
     @objc public func sendData(data: DIVESDKData) {
         guard !self.isSendingData else {
             print("DIVESDK sendData: the data is already being sent")
             return
         }
-        guard self.hasCorrectTokenAndIDs(method: "sendData", applicantID: self.applicantID), let applicantID = self.applicantID else {
+        guard self.hasCorrectTokenAndIDs(method: "sendData", applicantID: data.applicantID) else {
             self.delegate?.diveSDKError(sdk: self, error: DIVEError.somethingWentWrong())
             return
         }
 
         self.isSendingData = true
-        let url = "\(self.baseURL)/applicants/\(applicantID)/attempts"
+        let url = "\(self.baseURL)/applicants/\(data.applicantID)/attempts"
         var params = data.requestParams
-        params.merge(self.additionalInfoRequestParams) { (_, new) in new }
+        params.merge(self.additionalInfoRequestParams(for: data)) { (_, new) in new }
         self.network.request(url: url, method: "POST", parameters: params, token: self.token, completionHandler: { [weak self] result in
             guard let strongSelf = self else { return }
             strongSelf.isSendingData = false
@@ -337,11 +341,25 @@ import IDSLocationManager
     // MARK: - IDScanIDCaptureDelegate
 
     public func idCaptureResult(sdk: IDScanIDCapture, result: IDScanIDCaptureResult) {
-        let data = DIVESDKData(frontImage: result.frontImage, backImage: result.backImage, faceImage: result.faceImage, trackString: result.trackString, documentType: result.documentType, frontFrameProcessingTimeMs: result.frontFrameProcessingTimeMs, frontTotalStepTimeMs: result.frontTotalStepTimeMs, backFrameProcessingTimeMs: result.backFrameProcessingTimeMs, backTotalStepTimeMs: result.backTotalStepTimeMs, faceFramesProcessingTimeMs: result.faceFramesProcessingTimeMs, faceTotalStepTimeMs: result.faceTotalStepTimeMs)
+        let data = DIVESDKData(applicantID: self.applicantID ?? "",
+                               frontImage: result.frontImage, backImage: result.backImage, faceImage: result.faceImage, trackString: result.trackString, documentType: result.documentType,
+                               frontFrameProcessingTimeMs: result.frontFrameProcessingTimeMs, frontTotalStepTimeMs: result.frontTotalStepTimeMs,
+                               backFrameProcessingTimeMs: result.backFrameProcessingTimeMs, backTotalStepTimeMs: result.backTotalStepTimeMs,
+                               faceFramesProcessingTimeMs: result.faceFramesProcessingTimeMs, faceTotalStepTimeMs: result.faceTotalStepTimeMs,
+                               frontCaptureMethod: DIVESDKCaptureMethod(result.frontCaptureMethod),
+                               backCaptureMethod: DIVESDKCaptureMethod(result.backCaptureMethod),
+                               faceCaptureMethod: DIVESDKCaptureMethod(result.faceCaptureMethod))
         self.delegate?.diveSDKDataPrepaired(sdk: self, data: data)
     }
 
     public func idCaptureError(sdk: IDScanIDCapture, error: Error) {
         self.delegate?.diveSDKError(sdk: self, error: error)
+    }
+}
+
+extension DIVESDKCaptureMethod {
+    init?(_ method: IDScanIDCaptureMethod?) {
+        guard let method = method else { return nil }
+        self.init(rawValue: method.rawValue)
     }
 }

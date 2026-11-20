@@ -24,21 +24,41 @@ public extension DIVESDKDelegate {
 }
 
 public typealias DIVESDKResult = Result<[String : Any], Error>
+
+/// How an image was obtained.
+public enum DIVESDKCaptureMethod: Int {
+    /// A file picked from the gallery.
+    case upload = 0
+    /// Autocapture by the camera.
+    case autoCapture = 1
+    /// The force capture button (there is no such button for the face step).
+    case forceCapture = 2
+}
+
+/// The timings and capture methods are `nil` when the document has no such step (and no such image).
 @objc public class DIVESDKData: NSObject {
+    /// The applicant the data was captured for. `sendData` sends the data to this applicant.
+    public let applicantID: String
+
     public let frontImage: UIImage?
     public let backImage: UIImage?
     public let faceImage: UIImage?
     public let trackString: String?
     public let documentType: Int
-    
-    public let frontFrameProcessingTimeMs: Int
-    public let frontTotalStepTimeMs: Int
-    public let backFrameProcessingTimeMs: Int
-    public let backTotalStepTimeMs: Int
-    public let faceFramesProcessingTimeMs: Int
-    public let faceTotalStepTimeMs: Int
-    
-    public init(frontImage: UIImage? = nil, backImage: UIImage? = nil, faceImage: UIImage? = nil, trackString: String? = nil, documentType: Int, frontFrameProcessingTimeMs: Int, frontTotalStepTimeMs: Int, backFrameProcessingTimeMs: Int, backTotalStepTimeMs: Int, faceFramesProcessingTimeMs: Int, faceTotalStepTimeMs: Int) {
+
+    public let frontFrameProcessingTimeMs: Int?
+    public let frontTotalStepTimeMs: Int?
+    public let backFrameProcessingTimeMs: Int?
+    public let backTotalStepTimeMs: Int?
+    public let faceFramesProcessingTimeMs: Int?
+    public let faceTotalStepTimeMs: Int?
+
+    public let frontCaptureMethod: DIVESDKCaptureMethod?
+    public let backCaptureMethod: DIVESDKCaptureMethod?
+    public let faceCaptureMethod: DIVESDKCaptureMethod?
+
+    public init(applicantID: String, frontImage: UIImage? = nil, backImage: UIImage? = nil, faceImage: UIImage? = nil, trackString: String? = nil, documentType: Int, frontFrameProcessingTimeMs: Int? = nil, frontTotalStepTimeMs: Int? = nil, backFrameProcessingTimeMs: Int? = nil, backTotalStepTimeMs: Int? = nil, faceFramesProcessingTimeMs: Int? = nil, faceTotalStepTimeMs: Int? = nil, frontCaptureMethod: DIVESDKCaptureMethod? = nil, backCaptureMethod: DIVESDKCaptureMethod? = nil, faceCaptureMethod: DIVESDKCaptureMethod? = nil) {
+        self.applicantID = applicantID
         self.frontImage = frontImage
         self.backImage = backImage
         self.faceImage = faceImage
@@ -50,6 +70,88 @@ public typealias DIVESDKResult = Result<[String : Any], Error>
         self.backTotalStepTimeMs = backTotalStepTimeMs
         self.faceFramesProcessingTimeMs = faceFramesProcessingTimeMs
         self.faceTotalStepTimeMs = faceTotalStepTimeMs
+        self.frontCaptureMethod = frontCaptureMethod
+        self.backCaptureMethod = backCaptureMethod
+        self.faceCaptureMethod = faceCaptureMethod
+    }
+}
+
+extension DIVESDKData {
+    /// `metaData.captureMethod`: one digit per sent image in the order front, back, face.
+    /// An image without a method is skipped. `nil` (the field is not sent) if there are no digits at all.
+    var captureMethod: String? {
+        var digits = ""
+        for (image, method) in [(self.frontImage, self.frontCaptureMethod), (self.backImage, self.backCaptureMethod), (self.faceImage, self.faceCaptureMethod)] {
+            if image != nil, let method = method {
+                digits += String(method.rawValue)
+            }
+        }
+        return digits.isEmpty ? nil : digits
+    }
+}
+
+/// For Objective-C hosts, which cannot read the properties and cannot call the Swift `init`:
+/// the data is created from and read as a dictionary with the keys of the properties
+/// (`applicantID`, `documentType`, `frontImage`, `backImage`, `faceImage`, `trackString`, the timings and the capture methods).
+extension DIVESDKData {
+    /// `applicantID` (string) and `documentType` (number) are required, otherwise the result is `nil`.
+    /// The timings and the capture methods are numbers (the methods are 0, 1, 2), a value of a wrong type is ignored.
+    @available(swift, obsoleted: 1.0, message: "For Objective-C only")
+    @objc public convenience init?(dictionary: [String : Any]) {
+        guard let applicantID = dictionary["applicantID"] as? String,
+              let documentType = (dictionary["documentType"] as? NSNumber)?.intValue else {
+            print("DIVESDKData init(dictionary:): applicantID (string) and documentType (number) are required")
+            return nil
+        }
+
+        func number(_ key: String) -> Int? {
+            (dictionary[key] as? NSNumber)?.intValue
+        }
+        func method(_ key: String) -> DIVESDKCaptureMethod? {
+            number(key).flatMap { DIVESDKCaptureMethod(rawValue: $0) }
+        }
+
+        self.init(applicantID: applicantID,
+                  frontImage: dictionary["frontImage"] as? UIImage,
+                  backImage: dictionary["backImage"] as? UIImage,
+                  faceImage: dictionary["faceImage"] as? UIImage,
+                  trackString: dictionary["trackString"] as? String,
+                  documentType: documentType,
+                  frontFrameProcessingTimeMs: number("frontFrameProcessingTimeMs"),
+                  frontTotalStepTimeMs: number("frontTotalStepTimeMs"),
+                  backFrameProcessingTimeMs: number("backFrameProcessingTimeMs"),
+                  backTotalStepTimeMs: number("backTotalStepTimeMs"),
+                  faceFramesProcessingTimeMs: number("faceFramesProcessingTimeMs"),
+                  faceTotalStepTimeMs: number("faceTotalStepTimeMs"),
+                  frontCaptureMethod: method("frontCaptureMethod"),
+                  backCaptureMethod: method("backCaptureMethod"),
+                  faceCaptureMethod: method("faceCaptureMethod"))
+    }
+
+    /// The data as a dictionary; the values that are absent (`nil`) are omitted.
+    @available(swift, obsoleted: 1.0, message: "For Objective-C only")
+    @objc public var dictionaryRepresentation: [String : Any] {
+        var result: [String : Any] = ["applicantID" : self.applicantID, "documentType" : self.documentType]
+        func put(_ key: String, _ value: Any?) {
+            if let value = value {
+                result[key] = value
+            }
+        }
+
+        put("frontImage", self.frontImage)
+        put("backImage", self.backImage)
+        put("faceImage", self.faceImage)
+        put("trackString", self.trackString)
+        put("frontFrameProcessingTimeMs", self.frontFrameProcessingTimeMs)
+        put("frontTotalStepTimeMs", self.frontTotalStepTimeMs)
+        put("backFrameProcessingTimeMs", self.backFrameProcessingTimeMs)
+        put("backTotalStepTimeMs", self.backTotalStepTimeMs)
+        put("faceFramesProcessingTimeMs", self.faceFramesProcessingTimeMs)
+        put("faceTotalStepTimeMs", self.faceTotalStepTimeMs)
+        put("frontCaptureMethod", self.frontCaptureMethod?.rawValue)
+        put("backCaptureMethod", self.backCaptureMethod?.rawValue)
+        put("faceCaptureMethod", self.faceCaptureMethod?.rawValue)
+        return result
     }
 }
 
@@ -218,8 +320,7 @@ public extension DIVESDKData {
 
         let isOcrEnabled = self.frontImage != nil
         let verifyFace = self.frontImage != nil && self.faceImage != nil
-        // 2 - Passport
-        let isBackOrSecondImageProcessingEnabled = self.documentType == 2 || self.backImage != nil
+        let isBackOrSecondImageProcessingEnabled = self.documentType == IDScanIDCaptureDocumentType.passport.asNum || self.backImage != nil
 
         model["overriddenSettings"] = ["isOCREnabled" : isOcrEnabled,
                                        "isBackOrSecondImageProcessingEnabled" : isBackOrSecondImageProcessingEnabled,

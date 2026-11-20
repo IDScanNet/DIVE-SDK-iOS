@@ -126,6 +126,27 @@ extension IDScanCapture.ImagePicker : UIKit.UIImagePickerControllerDelegate {
 }
 extension IDScanCapture.ImagePicker : UIKit.UINavigationControllerDelegate {
 }
+public enum IDScanIDCaptureDocumentType : Swift.String {
+  case driverLicense
+  case identificationCard
+  case passport
+  case passportCard
+  case greenCard
+  case employmentAuthorization
+  case internationalID
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+extension IDScanCapture.IDScanIDCaptureDocumentType {
+  public var asNum: Swift.Int {
+    get
+  }
+}
 public protocol ToastQueueDelegate : AnyObject {
   func willShowAnyToast(_ toast: IDScanCapture.Toast, queuedToasts: [IDScanCapture.Toast])
   func didShowAnyToast(_ toast: IDScanCapture.Toast, queuedToasts: [IDScanCapture.Toast])
@@ -278,16 +299,31 @@ public class ToastQueue {
 public protocol ToastView : UIKit.UIView {
   func createView(for toast: IDScanCapture.Toast)
 }
+public enum IDScanIDCaptureMethod : Swift.Int {
+  case upload
+  case autoCapture
+  case forceCapture
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
 public struct IDScanIDCaptureResult {
   public let frontImage: UIKit.UIImage?
-  public let frontFrameProcessingTimeMs: Swift.Int
-  public let frontTotalStepTimeMs: Swift.Int
+  public let frontFrameProcessingTimeMs: Swift.Int?
+  public let frontTotalStepTimeMs: Swift.Int?
+  public let frontCaptureMethod: IDScanCapture.IDScanIDCaptureMethod?
   public let backImage: UIKit.UIImage?
-  public let backFrameProcessingTimeMs: Swift.Int
-  public let backTotalStepTimeMs: Swift.Int
+  public let backFrameProcessingTimeMs: Swift.Int?
+  public let backTotalStepTimeMs: Swift.Int?
+  public let backCaptureMethod: IDScanCapture.IDScanIDCaptureMethod?
   public let faceImage: UIKit.UIImage?
-  public let faceFramesProcessingTimeMs: Swift.Int
-  public let faceTotalStepTimeMs: Swift.Int
+  public let faceFramesProcessingTimeMs: Swift.Int?
+  public let faceTotalStepTimeMs: Swift.Int?
+  public let faceCaptureMethod: IDScanCapture.IDScanIDCaptureMethod?
   public let trackString: Swift.String?
   public let documentType: Swift.Int
 }
@@ -304,6 +340,14 @@ public protocol IDScanIDCaptureDelegate : AnyObject {
   func idCaptureError(sdk: IDScanCapture.IDScanIDCapture, error: any Swift.Error)
 }
 public class IDScanIDCapture {
+  public var isOpen: Swift.Bool {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var configurationError: Swift.String? {
+    get
+  }
+  #endif
   public static var version: Swift.String {
     get
   }
@@ -328,4 +372,10 @@ public class IDScanIDCapture {
 }
 extension IDScanCapture.NVActivityIndicatorType : Swift.Equatable {}
 extension IDScanCapture.NVActivityIndicatorType : Swift.Hashable {}
+extension IDScanCapture.IDScanIDCaptureDocumentType : Swift.Equatable {}
+extension IDScanCapture.IDScanIDCaptureDocumentType : Swift.Hashable {}
+extension IDScanCapture.IDScanIDCaptureDocumentType : Swift.RawRepresentable {}
 extension IDScanCapture.Toast.DismissSwipeDirection : Swift.Hashable {}
+extension IDScanCapture.IDScanIDCaptureMethod : Swift.Equatable {}
+extension IDScanCapture.IDScanIDCaptureMethod : Swift.Hashable {}
+extension IDScanCapture.IDScanIDCaptureMethod : Swift.RawRepresentable {}

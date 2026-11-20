@@ -4964,6 +4964,465 @@
         "moduleName": "IDScanCapture"
       },
       {
+        "kind": "TypeDecl",
+        "name": "IDScanIDCaptureDocumentType",
+        "printedName": "IDScanIDCaptureDocumentType",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "driverLicense",
+            "printedName": "driverLicense",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO13driverLicenseyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO13driverLicenseyA2CmF",
+            "moduleName": "IDScanCapture"
+          },
+          {
+            "kind": "Var",
+            "name": "identificationCard",
+            "printedName": "identificationCard",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO18identificationCardyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO18identificationCardyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "passport",
+            "printedName": "passport",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO8passportyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO8passportyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "passportCard",
+            "printedName": "passportCard",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO12passportCardyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO12passportCardyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "greenCard",
+            "printedName": "greenCard",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO9greenCardyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO9greenCardyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "employmentAuthorization",
+            "printedName": "employmentAuthorization",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO23employmentAuthorizationyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO23employmentAuthorizationyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "internationalID",
+            "printedName": "internationalID",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureDocumentType.Type) -> IDScanCapture.IDScanIDCaptureDocumentType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureDocumentType",
+                        "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO15internationalIDyA2CmF",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO15internationalIDyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "IDScanCapture.IDScanIDCaptureDocumentType?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureDocumentType",
+                    "printedName": "IDScanCapture.IDScanIDCaptureDocumentType",
+                    "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO8rawValueACSgSS_tcfc",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO8rawValueACSgSS_tcfc",
+            "moduleName": "IDScanCapture",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO8rawValueSSvp",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO8rawValueSSvp",
+            "moduleName": "IDScanCapture",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO8rawValueSSvg",
+                "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO8rawValueSSvg",
+                "moduleName": "IDScanCapture",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "asNum",
+            "printedName": "asNum",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO5asNumSivp",
+            "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO5asNumSivp",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO5asNumSivg",
+                "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO5asNumSivg",
+                "moduleName": "IDScanCapture",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:13IDScanCapture0A21IDCaptureDocumentTypeO",
+        "mangledName": "$s13IDScanCapture0A21IDCaptureDocumentTypeO",
+        "moduleName": "IDScanCapture",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "String",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
         "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
@@ -9645,6 +10104,266 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "IDScanIDCaptureMethod",
+        "printedName": "IDScanIDCaptureMethod",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "upload",
+            "printedName": "upload",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureMethod.Type) -> IDScanCapture.IDScanIDCaptureMethod",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureMethod",
+                        "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                        "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A15IDCaptureMethodO6uploadyA2CmF",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO6uploadyA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "autoCapture",
+            "printedName": "autoCapture",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureMethod.Type) -> IDScanCapture.IDScanIDCaptureMethod",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureMethod",
+                        "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                        "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A15IDCaptureMethodO04autoB0yA2CmF",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO04autoB0yA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "forceCapture",
+            "printedName": "forceCapture",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(IDScanCapture.IDScanIDCaptureMethod.Type) -> IDScanCapture.IDScanIDCaptureMethod",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureMethod",
+                        "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                        "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:13IDScanCapture0A15IDCaptureMethodO05forceB0yA2CmF",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO05forceB0yA2CmF",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:13IDScanCapture0A15IDCaptureMethodO8rawValueACSgSi_tcfc",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO8rawValueACSgSi_tcfc",
+            "moduleName": "IDScanCapture",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A15IDCaptureMethodO8rawValueSivp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO8rawValueSivp",
+            "moduleName": "IDScanCapture",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A15IDCaptureMethodO8rawValueSivg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO8rawValueSivg",
+                "moduleName": "IDScanCapture",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:13IDScanCapture0A15IDCaptureMethodO",
+        "mangledName": "$s13IDScanCapture0A15IDCaptureMethodO",
+        "moduleName": "IDScanCapture",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "IDScanIDCaptureResult",
         "printedName": "IDScanIDCaptureResult",
         "children": [
@@ -9715,14 +10434,22 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSivp",
-            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSivp",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSiSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSiSgvp",
             "moduleName": "IDScanCapture",
             "declAttributes": [
               "HasStorage",
@@ -9738,14 +10465,22 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSivg",
-                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSivg",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSiSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26frontFrameProcessingTimeMsSiSgvg",
                 "moduleName": "IDScanCapture",
                 "implicit": true,
                 "accessorKind": "get"
@@ -9759,14 +10494,22 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSivp",
-            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSivp",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSiSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSiSgvp",
             "moduleName": "IDScanCapture",
             "declAttributes": [
               "HasStorage",
@@ -9782,14 +10525,82 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSivg",
-                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSivg",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSiSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV20frontTotalStepTimeMsSiSgvg",
+                "moduleName": "IDScanCapture",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "frontCaptureMethod",
+            "printedName": "frontCaptureMethod",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV05frontB6MethodAA0acF0OSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV05frontB6MethodAA0acF0OSgvp",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureMethod",
+                        "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                        "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV05frontB6MethodAA0acF0OSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV05frontB6MethodAA0acF0OSgvg",
                 "moduleName": "IDScanCapture",
                 "implicit": true,
                 "accessorKind": "get"
@@ -9863,14 +10674,22 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSivp",
-            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSivp",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSiSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSiSgvp",
             "moduleName": "IDScanCapture",
             "declAttributes": [
               "HasStorage",
@@ -9886,14 +10705,22 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSivg",
-                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSivg",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSiSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV25backFrameProcessingTimeMsSiSgvg",
                 "moduleName": "IDScanCapture",
                 "implicit": true,
                 "accessorKind": "get"
@@ -9907,14 +10734,22 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSivp",
-            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSivp",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSiSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSiSgvp",
             "moduleName": "IDScanCapture",
             "declAttributes": [
               "HasStorage",
@@ -9930,14 +10765,82 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSivg",
-                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSivg",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSiSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19backTotalStepTimeMsSiSgvg",
+                "moduleName": "IDScanCapture",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "backCaptureMethod",
+            "printedName": "backCaptureMethod",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV04backB6MethodAA0acF0OSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV04backB6MethodAA0acF0OSgvp",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureMethod",
+                        "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                        "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV04backB6MethodAA0acF0OSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV04backB6MethodAA0acF0OSgvg",
                 "moduleName": "IDScanCapture",
                 "implicit": true,
                 "accessorKind": "get"
@@ -10011,14 +10914,22 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSivp",
-            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSivp",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSiSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSiSgvp",
             "moduleName": "IDScanCapture",
             "declAttributes": [
               "HasStorage",
@@ -10034,14 +10945,22 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSivg",
-                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSivg",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSiSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV26faceFramesProcessingTimeMsSiSgvg",
                 "moduleName": "IDScanCapture",
                 "implicit": true,
                 "accessorKind": "get"
@@ -10055,14 +10974,22 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSivp",
-            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSivp",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSiSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSiSgvp",
             "moduleName": "IDScanCapture",
             "declAttributes": [
               "HasStorage",
@@ -10078,14 +11005,82 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSivg",
-                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSivg",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSiSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV19faceTotalStepTimeMsSiSgvg",
+                "moduleName": "IDScanCapture",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "faceCaptureMethod",
+            "printedName": "faceCaptureMethod",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IDScanIDCaptureMethod",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                    "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A15IDCaptureResultV04faceB6MethodAA0acF0OSgvp",
+            "mangledName": "$s13IDScanCapture0A15IDCaptureResultV04faceB6MethodAA0acF0OSgvp",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "IDScanCapture.IDScanIDCaptureMethod?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IDScanIDCaptureMethod",
+                        "printedName": "IDScanCapture.IDScanIDCaptureMethod",
+                        "usr": "s:13IDScanCapture0A15IDCaptureMethodO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A15IDCaptureResultV04faceB6MethodAA0acF0OSgvg",
+                "mangledName": "$s13IDScanCapture0A15IDCaptureResultV04faceB6MethodAA0acF0OSgvg",
                 "moduleName": "IDScanCapture",
                 "implicit": true,
                 "accessorKind": "get"
@@ -10202,7 +11197,8 @@
         "mangledName": "$s13IDScanCapture0A15IDCaptureResultV",
         "moduleName": "IDScanCapture",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -10495,6 +11491,104 @@
         "name": "IDScanIDCapture",
         "printedName": "IDScanIDCapture",
         "children": [
+          {
+            "kind": "Var",
+            "name": "isOpen",
+            "printedName": "isOpen",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A9IDCaptureC6isOpenSbvp",
+            "mangledName": "$s13IDScanCapture0A9IDCaptureC6isOpenSbvp",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A9IDCaptureC6isOpenSbvg",
+                "mangledName": "$s13IDScanCapture0A9IDCaptureC6isOpenSbvg",
+                "moduleName": "IDScanCapture",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "configurationError",
+            "printedName": "configurationError",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13IDScanCapture0A9IDCaptureC18configurationErrorSSSgvp",
+            "mangledName": "$s13IDScanCapture0A9IDCaptureC18configurationErrorSSSgvp",
+            "moduleName": "IDScanCapture",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13IDScanCapture0A9IDCaptureC18configurationErrorSSSgvg",
+                "mangledName": "$s13IDScanCapture0A9IDCaptureC18configurationErrorSSSgvg",
+                "moduleName": "IDScanCapture",
+                "accessorKind": "get"
+              }
+            ]
+          },
           {
             "kind": "Var",
             "name": "version",
@@ -11102,63 +12196,63 @@
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 15966,
+      "offset": 16751,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 16006,
+      "offset": 16791,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 16115,
+      "offset": 16900,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 16171,
+      "offset": 16956,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 16466,
+      "offset": 17251,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 16490,
+      "offset": 17275,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 16547,
+      "offset": 17332,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 16586,
+      "offset": 17371,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/FlowManagerImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 16619,
+      "offset": 17404,
       "length": 1,
       "value": "0"
     },
@@ -11487,21 +12581,21 @@
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CheckboxAlert.swift",
       "kind": "StringLiteral",
-      "offset": 454,
+      "offset": 554,
       "length": 8,
       "value": "\"Cancel\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CheckboxAlert.swift",
       "kind": "StringLiteral",
-      "offset": 496,
+      "offset": 596,
       "length": 10,
       "value": "\"Continue\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CheckboxAlert.swift",
       "kind": "BooleanLiteral",
-      "offset": 1873,
+      "offset": 2015,
       "length": 5,
       "value": "false"
     },
@@ -11641,322 +12735,336 @@
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 16260,
+      "offset": 16362,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16313,
+      "offset": 16415,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16361,
+      "offset": 16463,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 16646,
+      "offset": 16748,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16715,
+      "offset": 16817,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 17091,
+      "length": 2,
+      "value": "12"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 17096,
+      "length": 2,
+      "value": "12"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 17099,
+      "length": 1,
+      "value": "9"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 16906,
+      "offset": 17192,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17015,
+      "offset": 17288,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 17115,
+      "offset": 17388,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17129,
+      "offset": 17402,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 17232,
+      "offset": 17505,
       "length": 2,
       "value": "-6"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17247,
+      "offset": 17520,
       "length": 4,
       "value": "true"
-    },
-    {
-      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17371,
-      "length": 2,
-      "value": "12"
-    },
-    {
-      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17376,
-      "length": 2,
-      "value": "12"
-    },
-    {
-      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17379,
-      "length": 1,
-      "value": "9"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17393,
+      "offset": 17658,
       "length": 4,
       "value": "true"
-    },
-    {
-      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17516,
-      "length": 3,
-      "value": "-12"
-    },
-    {
-      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17522,
-      "length": 3,
-      "value": "-12"
-    },
-    {
-      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17526,
-      "length": 1,
-      "value": "9"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17540,
+      "offset": 17796,
       "length": 4,
       "value": "true"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 17839,
+      "length": 1,
+      "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "StringLiteral",
-      "offset": 17670,
+      "offset": 17953,
       "length": 20,
       "value": "\"StepIsWarningSmall\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "StringLiteral",
-      "offset": 17693,
+      "offset": 17976,
       "length": 21,
       "value": "\"StepIsCompleteSmall\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17986,
+      "offset": 18349,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18051,
+      "offset": 18414,
       "length": 2,
       "value": "38"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18054,
+      "offset": 18417,
       "length": 3,
       "value": "255"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18066,
+      "offset": 18429,
       "length": 3,
       "value": "157"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18070,
+      "offset": 18433,
       "length": 3,
       "value": "255"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18081,
+      "offset": 18444,
       "length": 2,
       "value": "68"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18084,
+      "offset": 18447,
       "length": 3,
       "value": "255"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18096,
+      "offset": 18459,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18188,
+      "offset": 18551,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18192,
+      "offset": 18555,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18227,
+      "offset": 18590,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18232,
+      "offset": 18595,
       "length": 2,
       "value": "17"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "BooleanLiteral",
+      "offset": 18963,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "FloatLiteral",
+      "offset": 19007,
+      "length": 3,
+      "value": "0.6"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 18568,
+      "offset": 19461,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "BooleanLiteral",
+      "offset": 19676,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 19787,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Scanning_VC.swift",
       "kind": "StringLiteral",
-      "offset": 18638,
+      "offset": 19857,
       "length": 21,
       "value": "\"DisclosureIndicator\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 165,
+      "offset": 301,
       "length": 4,
       "value": "\"DL\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 206,
+      "offset": 342,
       "length": 4,
       "value": "\"IC\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 237,
+      "offset": 373,
       "length": 10,
       "value": "\"Passport\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 278,
+      "offset": 414,
       "length": 14,
       "value": "\"PassportCard\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 320,
+      "offset": 456,
       "length": 11,
       "value": "\"GreenCard\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 373,
+      "offset": 509,
       "length": 25,
       "value": "\"EmploymentAuthorization\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 432,
+      "offset": 568,
       "length": 17,
       "value": "\"InternationalId\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 964,
+      "offset": 1122,
       "length": 11,
       "value": "\"BACKS_MRZ\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 991,
+      "offset": 1149,
       "length": 11,
       "value": "\"BACKS_PDF\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 1021,
+      "offset": 1179,
       "length": 14,
       "value": "\"BACKS_MRZPDF\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/Document.swift",
       "kind": "StringLiteral",
-      "offset": 1058,
+      "offset": 1216,
       "length": 10,
       "value": "\"BACKS_NO\""
     },
@@ -12193,22 +13301,43 @@
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/IDScanIDCapture.swift",
+      "kind": "IntegerLiteral",
+      "offset": 249,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/IDScanIDCapture.swift",
+      "kind": "IntegerLiteral",
+      "offset": 309,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/IDScanIDCapture.swift",
+      "kind": "IntegerLiteral",
+      "offset": 413,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/IDScanIDCapture.swift",
       "kind": "BooleanLiteral",
-      "offset": 1496,
+      "offset": 3582,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/IDScanIDCapture.swift",
       "kind": "FloatLiteral",
-      "offset": 1628,
+      "offset": 3714,
       "length": 3,
       "value": "0.3"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/IDScanIDCapture.swift",
       "kind": "BooleanLiteral",
-      "offset": 1750,
+      "offset": 3836,
       "length": 5,
       "value": "false"
     },
@@ -12558,224 +13687,273 @@
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 8354,
+      "offset": 7567,
+      "length": 2,
+      "value": "28"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7579,
+      "length": 2,
+      "value": "28"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "FloatLiteral",
+      "offset": 7780,
+      "length": 4,
+      "value": "1.25"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "FloatLiteral",
+      "offset": 7790,
+      "length": 4,
+      "value": "1.25"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "FloatLiteral",
+      "offset": 7826,
+      "length": 3,
+      "value": "2.5"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "FloatLiteral",
+      "offset": 7972,
+      "length": 3,
+      "value": "7.5"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "FloatLiteral",
+      "offset": 7981,
+      "length": 3,
+      "value": "7.5"
+    },
+    {
+      "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 9165,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "StringLiteral",
-      "offset": 8393,
+      "offset": 9204,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 10157,
+      "offset": 10968,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 10329,
+      "offset": 11140,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 12237,
+      "offset": 13048,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 12274,
+      "offset": 13085,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 12839,
+      "offset": 13650,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "FloatLiteral",
-      "offset": 15501,
+      "offset": 16312,
       "length": 3,
       "value": "0.8"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 16109,
+      "offset": 16920,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16670,
+      "offset": 17481,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16692,
+      "offset": 17503,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16728,
+      "offset": 17539,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "FloatLiteral",
-      "offset": 16778,
+      "offset": 17589,
       "length": 5,
       "value": "0.498"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "FloatLiteral",
-      "offset": 16792,
+      "offset": 17603,
       "length": 5,
       "value": "1.000"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "FloatLiteral",
-      "offset": 16805,
+      "offset": 17616,
       "length": 5,
       "value": "0.400"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "FloatLiteral",
-      "offset": 16819,
+      "offset": 17630,
       "length": 4,
       "value": "1.00"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 16861,
+      "offset": 17672,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 16981,
+      "offset": 17792,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 17140,
+      "offset": 17951,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17154,
+      "offset": 17965,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 17261,
+      "offset": 18072,
       "length": 2,
       "value": "-4"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 17276,
+      "offset": 18087,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 17431,
+      "offset": 18242,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 17579,
+      "offset": 18390,
       "length": 3,
       "value": "-20"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "FloatLiteral",
-      "offset": 22604,
+      "offset": 23415,
       "length": 3,
       "value": "0.3"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 25772,
+      "offset": 26583,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 25819,
+      "offset": 26630,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 31149,
+      "offset": 31960,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 31187,
+      "offset": 31998,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 31219,
+      "offset": 32030,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "BooleanLiteral",
-      "offset": 32825,
+      "offset": 33636,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/akorotkov\/Documents\/DIVE_SDK\/IDScanCapture\/IDScanCapture\/CameraAutocapture_VC.swift",
       "kind": "IntegerLiteral",
-      "offset": 32955,
+      "offset": 33766,
       "length": 4,
       "value": "1000"
     },

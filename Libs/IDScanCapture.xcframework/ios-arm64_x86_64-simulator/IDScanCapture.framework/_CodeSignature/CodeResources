@@ -22,11 +22,11 @@
 		</data>
 		<key>IDCapture.storyboardc/6K9-lA-PLf-view-70g-85-FzP.nib/objects-13.0+.nib</key>
 		<data>
-		wXWYLblJ9fBds/qC+1c2n2NU5hI=
+		olwwRyE2VwjKntvgbUjC5iz5e8s=
 		</data>
 		<key>IDCapture.storyboardc/6K9-lA-PLf-view-70g-85-FzP.nib/runtime.nib</key>
 		<data>
-		wXWYLblJ9fBds/qC+1c2n2NU5hI=
+		olwwRyE2VwjKntvgbUjC5iz5e8s=
 		</data>
 		<key>IDCapture.storyboardc/7Pt-NZ-c76-view-aC9-Qu-yfn.nib/objects-13.0+.nib</key>
 		<data>
@@ -130,47 +130,47 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		PjQT0ctUn5YAeFlCz/I+Pg/nkyw=
+		SPYhExkSOWRr9oXr2fmPIqRxZtU=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		/r+liDU3e79XR09no0N+VRv3ADU=
+		F8PjYXVT8PxWKa72rm+PZO56orA=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		Lh5Lz8P12hs1JN5mCquUtCV+z1g=
+		zTFtgG5ijdAqLDHIu4sMDV4w4wU=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		w7F98vIomLMDuAlbYuW0Y0pTgYk=
+		DDE3ZYBE2c3idhtJ0FuIgA5Jc4c=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		Lh5Lz8P12hs1JN5mCquUtCV+z1g=
+		zTFtgG5ijdAqLDHIu4sMDV4w4wU=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		zO12ZVOREJTds8kIOrAh2AVBqjo=
+		SygqLxe3HJ2AKgUXNXpVbxIWuQ8=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		/r+liDU3e79XR09no0N+VRv3ADU=
+		F8PjYXVT8PxWKa72rm+PZO56orA=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		UOU8T8/pq90v4BOHNK0FrR+8sHk=
+		N0yCpusf2qdQO5QjZNGmdW+jgbY=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		euqrC46WV96Ua2vCxWBO0MZlgMU=
+		Dnewu+9nCixaEGPv8MooccNtaZg=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		UOU8T8/pq90v4BOHNK0FrR+8sHk=
+		N0yCpusf2qdQO5QjZNGmdW+jgbY=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		dhVR5VNdfgCNtLiSdQzveq/4Nk8=
+		UuKfYFVnYHPNvGKvNJP1BFDmcO8=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -215,14 +215,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OdTo2MqcFEWoGhiB2V5fqihn3Yby2KsSLtvltSCH8IQ=
+			iwWRwq+jYlQO9YR4XMfdQPOp0yTw2RBeDNINgfFNhTo=
 			</data>
 		</dict>
 		<key>IDCapture.storyboardc/6K9-lA-PLf-view-70g-85-FzP.nib/runtime.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			OdTo2MqcFEWoGhiB2V5fqihn3Yby2KsSLtvltSCH8IQ=
+			iwWRwq+jYlQO9YR4XMfdQPOp0yTw2RBeDNINgfFNhTo=
 			</data>
 		</dict>
 		<key>IDCapture.storyboardc/7Pt-NZ-c76-view-aC9-Qu-yfn.nib/objects-13.0+.nib</key>
@@ -404,70 +404,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3MDPR+YtXAuJnRQshQEGLT7q8Fc5mlt4PSuWbY210l0=
+			/D+YNRMQmStIfL9wRhaWgcq3/36VTwlGBT/DUQi8bus=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8vh+lEuLyKVxeszea8lamzPHDLvwL0h/Z85N7CMQL0M=
+			LDWQixhwiNDAifuXiI3fmGDzTe8uIHKQLCtFyeFblI8=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TOzo9AWRsX2e/Ek96jDAQbVKLhzFJff/xculxzjmXe0=
+			1bRmFOShey6+VB1BMrVxoKcvZVIFWZAX6DyGH32bDSs=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8vh+lEuLyKVxeszea8lamzPHDLvwL0h/Z85N7CMQL0M=
+			LDWQixhwiNDAifuXiI3fmGDzTe8uIHKQLCtFyeFblI8=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/avUwjcQ5jOEXy7hrsg9dvql9bldoCvM/fBkKt5VU80=
+			Iis3QtHbUbSsw5Xgh3Mtg+7j0ezuJZdG6UJr8A78J4A=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3MDPR+YtXAuJnRQshQEGLT7q8Fc5mlt4PSuWbY210l0=
+			/D+YNRMQmStIfL9wRhaWgcq3/36VTwlGBT/DUQi8bus=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bm1drVH9JJcBYzHFRRo7g7OP12HSiApbKk1hAAkknsg=
+			lc323YavbOcSStrELX+Aff9hkkKj3Lq1rP4+jg5rURc=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZUmAgOph0ifLd54GuNVYss5wDLrkZ7dk95p3q3Sb1DI=
+			KwB/hIDtgMv5E/ztTXozWoc405hhopW0B2Wrsl8iY4A=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bm1drVH9JJcBYzHFRRo7g7OP12HSiApbKk1hAAkknsg=
+			lc323YavbOcSStrELX+Aff9hkkKj3Lq1rP4+jg5rURc=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pl4DqVatFgssZ5Brahn7NUywXpuuq6bfTOszoU9PFJQ=
+			9Vjl9Y+AmG5MM0Y/tKoP0K/91pSdoEO2xFNZHmgRV+k=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
