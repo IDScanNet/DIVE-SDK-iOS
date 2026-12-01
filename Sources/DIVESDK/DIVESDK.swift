@@ -342,7 +342,7 @@ import IDSLocationManager
 
     public func idCaptureResult(sdk: IDScanIDCapture, result: IDScanIDCaptureResult) {
         let data = DIVESDKData(applicantID: self.applicantID ?? "",
-                               frontImage: result.frontImage, backImage: result.backImage, faceImage: result.faceImage, trackString: result.trackString, documentType: result.documentType,
+                               frontImage: result.frontImage, backImage: result.backImage, faceImage: result.faceImage, trackString: result.trackString, barcodeParams: result.barcodeParams, documentType: result.documentType,
                                frontFrameProcessingTimeMs: result.frontFrameProcessingTimeMs, frontTotalStepTimeMs: result.frontTotalStepTimeMs,
                                backFrameProcessingTimeMs: result.backFrameProcessingTimeMs, backTotalStepTimeMs: result.backTotalStepTimeMs,
                                faceFramesProcessingTimeMs: result.faceFramesProcessingTimeMs, faceTotalStepTimeMs: result.faceTotalStepTimeMs,

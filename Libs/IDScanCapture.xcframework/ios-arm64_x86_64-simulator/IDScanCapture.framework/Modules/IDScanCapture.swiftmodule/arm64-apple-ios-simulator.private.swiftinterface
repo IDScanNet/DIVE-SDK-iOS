@@ -325,6 +325,7 @@ public struct IDScanIDCaptureResult {
   public let faceTotalStepTimeMs: Swift.Int?
   public let faceCaptureMethod: IDScanCapture.IDScanIDCaptureMethod?
   public let trackString: Swift.String?
+  public let barcodeParams: Swift.String?
   public let documentType: Swift.Int
 }
 public enum IDScanIDCaptureError : Foundation.LocalizedError {

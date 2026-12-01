@@ -43,7 +43,10 @@ public enum DIVESDKCaptureMethod: Int {
     public let frontImage: UIImage?
     public let backImage: UIImage?
     public let faceImage: UIImage?
+    /// The barcode (PDF417) or MRZ text, base64.
     public let trackString: String?
+    /// The PDF417 parameters (columns, rows, error correction level, corner points), base64. `nil` when there is no PDF417 (MRZ, no track string).
+    public let barcodeParams: String?
     public let documentType: Int
 
     public let frontFrameProcessingTimeMs: Int?
@@ -57,12 +60,13 @@ public enum DIVESDKCaptureMethod: Int {
     public let backCaptureMethod: DIVESDKCaptureMethod?
     public let faceCaptureMethod: DIVESDKCaptureMethod?
 
-    public init(applicantID: String, frontImage: UIImage? = nil, backImage: UIImage? = nil, faceImage: UIImage? = nil, trackString: String? = nil, documentType: Int, frontFrameProcessingTimeMs: Int? = nil, frontTotalStepTimeMs: Int? = nil, backFrameProcessingTimeMs: Int? = nil, backTotalStepTimeMs: Int? = nil, faceFramesProcessingTimeMs: Int? = nil, faceTotalStepTimeMs: Int? = nil, frontCaptureMethod: DIVESDKCaptureMethod? = nil, backCaptureMethod: DIVESDKCaptureMethod? = nil, faceCaptureMethod: DIVESDKCaptureMethod? = nil) {
+    public init(applicantID: String, frontImage: UIImage? = nil, backImage: UIImage? = nil, faceImage: UIImage? = nil, trackString: String? = nil, barcodeParams: String? = nil, documentType: Int, frontFrameProcessingTimeMs: Int? = nil, frontTotalStepTimeMs: Int? = nil, backFrameProcessingTimeMs: Int? = nil, backTotalStepTimeMs: Int? = nil, faceFramesProcessingTimeMs: Int? = nil, faceTotalStepTimeMs: Int? = nil, frontCaptureMethod: DIVESDKCaptureMethod? = nil, backCaptureMethod: DIVESDKCaptureMethod? = nil, faceCaptureMethod: DIVESDKCaptureMethod? = nil) {
         self.applicantID = applicantID
         self.frontImage = frontImage
         self.backImage = backImage
         self.faceImage = faceImage
         self.trackString = trackString
+        self.barcodeParams = barcodeParams
         self.documentType = documentType
         self.frontFrameProcessingTimeMs = frontFrameProcessingTimeMs
         self.frontTotalStepTimeMs = frontTotalStepTimeMs
@@ -92,7 +96,7 @@ extension DIVESDKData {
 
 /// For Objective-C hosts, which cannot read the properties and cannot call the Swift `init`:
 /// the data is created from and read as a dictionary with the keys of the properties
-/// (`applicantID`, `documentType`, `frontImage`, `backImage`, `faceImage`, `trackString`, the timings and the capture methods).
+/// (`applicantID`, `documentType`, `frontImage`, `backImage`, `faceImage`, `trackString`, `barcodeParams`, the timings and the capture methods).
 extension DIVESDKData {
     /// `applicantID` (string) and `documentType` (number) are required, otherwise the result is `nil`.
     /// The timings and the capture methods are numbers (the methods are 0, 1, 2), a value of a wrong type is ignored.
@@ -116,6 +120,7 @@ extension DIVESDKData {
                   backImage: dictionary["backImage"] as? UIImage,
                   faceImage: dictionary["faceImage"] as? UIImage,
                   trackString: dictionary["trackString"] as? String,
+                  barcodeParams: dictionary["barcodeParams"] as? String,
                   documentType: documentType,
                   frontFrameProcessingTimeMs: number("frontFrameProcessingTimeMs"),
                   frontTotalStepTimeMs: number("frontTotalStepTimeMs"),
@@ -142,6 +147,7 @@ extension DIVESDKData {
         put("backImage", self.backImage)
         put("faceImage", self.faceImage)
         put("trackString", self.trackString)
+        put("barcodeParams", self.barcodeParams)
         put("frontFrameProcessingTimeMs", self.frontFrameProcessingTimeMs)
         put("frontTotalStepTimeMs", self.frontTotalStepTimeMs)
         put("backFrameProcessingTimeMs", self.backFrameProcessingTimeMs)
@@ -306,14 +312,10 @@ public extension DIVESDKData {
         model["backOrSecondImage"] = self.backImage?.toBase64() ?? NSNull()
         model["faceImage"] = self.faceImage?.toBase64() ?? NSNull()
 
-        // the captured track string is "<data>.<barcodeParams>", split on the first dot
+        // `data` and `barcodeParams` are separate base64 fields; `barcodeParams` alone is not sent (the server needs `data`)
         var trackString: Any = NSNull()
         if let track = self.trackString, !track.isEmpty {
-            if let dot = track.firstIndex(of: ".") {
-                trackString = ["data" : String(track[..<dot]), "barcodeParams" : String(track[track.index(after: dot)...])] as [String : Any]
-            } else {
-                trackString = ["data" : track, "barcodeParams" : NSNull()] as [String : Any]
-            }
+            trackString = ["data" : track, "barcodeParams" : self.barcodeParams.flatMap { $0.isEmpty ? nil : $0 } ?? NSNull()] as [String : Any]
         }
         model["trackString"] = trackString
         model["documentType"] = self.documentType
