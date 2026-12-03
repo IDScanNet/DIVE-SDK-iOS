@@ -6,7 +6,7 @@
 	<dict>
 		<key>Assets.car</key>
 		<data>
-		5AP7RfWl2vFH/FrUU+9lOn30XEA=
+		ps0KoP9dDxYPIz6J1B9Qd0RrUYg=
 		</data>
 		<key>Headers/IDScanCapture-Swift.h</key>
 		<data>
@@ -130,15 +130,15 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		SPYhExkSOWRr9oXr2fmPIqRxZtU=
+		K0avw+KR5dhIqPaetRI2bThyiHw=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		yVpexTtswgaYLi8LzORoESIjh6w=
+		QbRW5r/tgi+uENAqYHFOH8vSpSE=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		nJ9TVqL6aeseFuqeuDdak8uXJZU=
+		sA65qBbEMs2DXO17ew04rr/pqJ4=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -146,19 +146,19 @@
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		nJ9TVqL6aeseFuqeuDdak8uXJZU=
+		sA65qBbEMs2DXO17ew04rr/pqJ4=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		BGOlSkqwlZ+FhAGPxN0z7i7dR8I=
+		VYSQfegD8UZtzvzVPlaC5L4nDhE=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		yVpexTtswgaYLi8LzORoESIjh6w=
+		QbRW5r/tgi+uENAqYHFOH8vSpSE=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		Ze9BxSHXVgyL+MCdZepdtHWXOOw=
+		lfdw1+f5CMjloW1eM2xap8/avdU=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -166,11 +166,11 @@
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		Ze9BxSHXVgyL+MCdZepdtHWXOOw=
+		lfdw1+f5CMjloW1eM2xap8/avdU=
 		</data>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		MsX82upIpf2elJxMyHTMmYSfa4A=
+		CWsr+09LchwCCnCAgcL+Enptreg=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -187,7 +187,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			aLo5rxDoxqvdu28yav0rObu6NXA02w7/98S56j6JAY4=
+			sh+rS8aEAbLbQ9pbcj0taIwMs03cyH4yVDhQFHv5ffw=
 			</data>
 		</dict>
 		<key>Headers/IDScanCapture-Swift.h</key>
@@ -404,14 +404,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4d2kbcf3QmEszJbWez1TCEeJDBCiSSpKJG1yxXo1sHc=
+			JtJgACXHcsjphL75wkMef+42TevZveD/EXZQOEhAIMU=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vII+nBivimFFjKGQNvJt1MKCMa1U7/GvfGHaTAhxjsk=
+			mW6EqJEmioLroQ0mHCveT2AyfADEULo+t+pV3q0k/iY=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
@@ -425,28 +425,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			vII+nBivimFFjKGQNvJt1MKCMa1U7/GvfGHaTAhxjsk=
+			mW6EqJEmioLroQ0mHCveT2AyfADEULo+t+pV3q0k/iY=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QDSxC7BFWfb/yMzvmI9BNng6ERFJCSYoOc18fWfLku8=
+			nB6zeElAmuPUhGR4e13xdimqGrtlaKt26MSa+Win5kg=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4d2kbcf3QmEszJbWez1TCEeJDBCiSSpKJG1yxXo1sHc=
+			JtJgACXHcsjphL75wkMef+42TevZveD/EXZQOEhAIMU=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Q+ZwVHGeUvmj9cgwBNZO5UraLamQq85OYZtrZUH0z4s=
+			Efw8BWi/guwckw0pR8EW5ItbxtzvUr29GlqdY+kEoeM=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
@@ -460,14 +460,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Q+ZwVHGeUvmj9cgwBNZO5UraLamQq85OYZtrZUH0z4s=
+			Efw8BWi/guwckw0pR8EW5ItbxtzvUr29GlqdY+kEoeM=
 			</data>
 		</dict>
 		<key>Modules/IDScanCapture.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CX/zN2cRc9gseDOOaZt9znzfpyW6glVLJlAZr+C03BE=
+			kGCYw1WxmG5XHfFPBTJso5tp+lrZwqLIj2omaD5hoYc=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
